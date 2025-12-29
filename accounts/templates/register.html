@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+
+{% block content %}
+<form method="post">
+    {% csrf_token %}
+
+    <div class="form-group">
+         <label>Usuário:
+            {{user_form.username.errors}}
+            {{ user_form.username }}
+         </label>
+
+             <label>Senha:
+            {{user_form.password1.errors}}
+            {{ user_form.password1 }}
+         </label>
+
+             <label>Confirmação de Senha:
+            {{user_form.password2.errors}}
+            {{ user_form.password2 }}
+         </label>
+         
+             <input type="submit" value="Cadastrar">
+    </div>
+</form>
+{% endblock %}
